@@ -1,0 +1,66 @@
+name: "govt-scheme-eligibility-env"
+version: "3.0.0"
+description: "A reinforcement-learning style environment for recommending the best government welfare schemes based on a citizen's profile. Simulates real-world welfare optimization."
+author: "AI Builder"
+
+environment:
+  entry_point: "env.py"
+  class_name: "SchemeEnv"
+
+interface: "openenv-v1"
+typed_models: true
+
+evaluation:
+  deterministic: true
+  episodes: 10
+  metric: "average_reward"
+
+episode_type: "multi_step"
+stages:
+  - id: 0
+    name: "eligible"
+    description: "Submit all predicted eligible schemes"
+  - id: 1
+    name: "best"
+    description: "Submit absolute best scheme prioritizing highest benefit values"
+  - id: 2
+    name: "reasoning"
+    description: "Provide textual reasoning establishing causal demographic linkages"
+
+reward_range: [0.0, 1.0]
+
+observation_space:
+  schema:
+    age: int
+    income: int
+    category: str
+    occupation: str
+    state: str
+    task: str
+    _task: str
+    _stage: int
+
+action_space:
+  schema:
+    schemes: List[str]
+    best: str
+    reasoning: str
+
+tasks:
+  - id: "easy"
+    difficulty: "easy"
+    description: "Predict the best scheme only."
+  - id: "medium"
+    difficulty: "medium"
+    description: "Predict eligible schemes list and the best scheme."
+  - id: "hard"
+    difficulty: "hard"
+    description: "Predict eligible schemes, best scheme, and valid reasoning under heavy noise conditions."
+
+scoring:
+  metric: "reward"
+  rules:
+    - "Eligible correctness maps precisely up to 0.3 fraction."
+    - "Best scheme mapping outputs rigid 0.4 score delivery."
+    - "Reasoning heuristic delivers 0.3 text matching value."
+    - "Bonus optimization triggers if maximal Benefit Database yield matches the selection yielding potential excess over 1.0 mapped via dynamic clamping logic."
