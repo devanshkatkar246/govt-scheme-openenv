@@ -1,7 +1,6 @@
 from fastapi import FastAPI
-import threading
-import time
 import subprocess
+import threading
 
 app = FastAPI()
 
@@ -18,5 +17,10 @@ def run_inference():
     subprocess.Popen(["python", "inference.py"])
 
 
-# run inference once in background
-threading.Thread(target=run_inference, daemon=True).start()
+def main():
+    threading.Thread(target=run_inference, daemon=True).start()
+    return app
+
+
+if __name__ == "__main__":
+    main()
