@@ -121,6 +121,6 @@ class SchemeEnv:
         done = (self.stage >= 3)
         info["total_reward"] = self.episode_reward
         
-        yield_reward = max(0.0, min(yield_reward, 1.0))
+        yield_reward = max(0.05, min(yield_reward, 0.95))
         
         return self.state(), yield_reward, done, info
