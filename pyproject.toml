@@ -1,0 +1,16 @@
+[project]
+name = "govt-scheme-openenv"
+version = "0.1.0"
+description = "OpenEnv government scheme eligibility environment"
+requires-python = ">=3.10"
+
+dependencies = [
+    "openai",
+    "pydantic",
+    "fastapi",
+    "uvicorn"
+]
+
+[tool.openenv]
+entry = "env:SchemeEnv"
+inference = "inference.py"

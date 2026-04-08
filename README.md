@@ -1,3 +1,13 @@
+---
+title: Govt Scheme OpenEnv
+emoji: 🤗
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_file: app.py
+pinned: false
+---
+
 # AI Government Scheme Eligibility Environment
 
 A top-1% production-quality OpenEnv project that provides an RL-style environment for recommending optimal government welfare schemes for citizen profiles. Built with strict Hackathon standards including deterministic evaluation and advanced benefit optimization mechanics.

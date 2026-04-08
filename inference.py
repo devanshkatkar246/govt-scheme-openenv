@@ -15,7 +15,7 @@ env = SchemeEnv()
 
 obs = env.reset()
 
-task = obs.task if hasattr(obs, "task") else obs.get("task", "unknown")
+task = obs.task if hasattr(obs, "task") else "unknown"
 print(f"[START] task={task} env=SchemeEnv model={MODEL_NAME}")
 
 done = False
@@ -23,7 +23,7 @@ step_count = 0
 rewards = []
 
 while not done:
-    stage = getattr(obs, "_stage", 0) if hasattr(obs, "_stage") else obs.get("_stage", 0)
+    stage = getattr(obs, "_stage", 0)
     
     prompt = f"""
     Citizen profile:
@@ -72,3 +72,10 @@ success = score > 0.5
 steps = step_count
 rewards_str = ",".join(f"{r:.2f}" for r in rewards)
 print(f"[END] success={str(success).lower()} steps={steps} score={score:.2f} rewards={rewards_str}")
+
+import time
+while True:
+    time.sleep(60)
+
+
+
