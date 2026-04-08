@@ -8,7 +8,8 @@ dependencies = [
     "openai",
     "pydantic",
     "fastapi",
-    "uvicorn"
+    "uvicorn",
+    "numpy"
 ]
 
 [tool.openenv]
